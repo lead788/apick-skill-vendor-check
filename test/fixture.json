@@ -1,0 +1,64 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "사업자번호",
+  "sampleCsv": "사업자번호,메모\r\n123-45-67890,행1\r\n",
+  "sampleValues": [
+    "123-45-67890"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/biz_detail": {
+      "회사명": "주식회사 예시",
+      "사업자등록번호": "1234567890",
+      "사업자상태": "계속사업자",
+      "과세유형": "부가가치세 일반과세자",
+      "폐업일": "",
+      "대표명": "홍길동",
+      "설립일": "2017-06-07",
+      "업종": "정보통신업",
+      "도로명주소": "서울특별시 중구 세종대로 110",
+      "직원수": "12",
+      "cost": 60
+    },
+    "/rest/debarred_company": {
+      "business_no": "1234567890",
+      "status": "no_active_sanctions",
+      "count": 0,
+      "sanctions": [],
+      "cost": 10
+    },
+    "/rest/ecommerce_registration": {
+      "biz_no": "1234567890",
+      "count": 2,
+      "active": true,
+      "cost": 10
+    }
+  },
+  "expect": {
+    "상호": "주식회사 예시",
+    "제재 건수": 0,
+    "통신판매 신고 수": 2
+  },
+  "expectedRows": [
+    {
+      "입력값": "123-45-67890",
+      "상호": "주식회사 예시",
+      "사업자 상태": "계속사업자",
+      "과세유형": "부가가치세 일반과세자",
+      "제재 상태": "no_active_sanctions",
+      "제재 건수": 0,
+      "통신판매 신고 수": 2,
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/biz_detail",
+    "/rest/debarred_company",
+    "/rest/ecommerce_registration"
+  ],
+  "expectedFirstParams": {
+    "biz_no": "1234567890"
+  }
+}

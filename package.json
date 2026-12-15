@@ -1,0 +1,26 @@
+{
+  "name": "apick-skill-vendor-check",
+  "version": "1.0.0",
+  "description": "거래처 신뢰 점검 스킬 — 사업자번호 하나로 사업자 상태·제재 이력·통신판매업 신고를 한 번에 확인해 거래 전 점검표를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "skill-vendor-check": "bin/skill-vendor-check.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/skill-vendor-check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "claude-skill",
+    "vendor",
+    "due-diligence"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

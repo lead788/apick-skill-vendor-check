@@ -1,0 +1,118 @@
+{
+  "id": "apick-skill-vendor-check",
+  "bin": "skill-vendor-check",
+  "title": "거래처 신뢰 점검 스킬",
+  "description": "사업자번호 하나로 사업자 상태·제재 이력·통신판매업 신고를 한 번에 확인해 거래 전 점검표를 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "사업자번호",
+    "alias": [
+      "biz_no"
+    ],
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "biz",
+      "endpoint": "/rest/biz_detail",
+      "params": {
+        "biz_no": "{input}"
+      }
+    },
+    {
+      "id": "ban",
+      "endpoint": "/rest/debarred_company",
+      "params": {
+        "bizno": "{input}"
+      }
+    },
+    {
+      "id": "ec",
+      "endpoint": "/rest/ecommerce_registration",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "회사명"
+      ],
+      "step": "biz"
+    },
+    {
+      "name": "사업자 상태",
+      "path": [
+        "사업자상태"
+      ],
+      "step": "biz"
+    },
+    {
+      "name": "과세유형",
+      "path": [
+        "과세유형"
+      ],
+      "step": "biz"
+    },
+    {
+      "name": "제재 상태",
+      "path": [
+        "status"
+      ],
+      "step": "ban"
+    },
+    {
+      "name": "제재 건수",
+      "path": [
+        "count"
+      ],
+      "step": "ban",
+      "fmt": "num"
+    },
+    {
+      "name": "통신판매 신고 수",
+      "path": [
+        "count"
+      ],
+      "step": "ec",
+      "fmt": "num"
+    }
+  ],
+  "flags": [
+    {
+      "label": "사업자 상태 확인 필요",
+      "when": [
+        {
+          "col": "사업자 상태",
+          "op": "ne",
+          "value": "계속사업자"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    },
+    {
+      "label": "제재 이력 있음",
+      "when": [
+        {
+          "col": "제재 건수",
+          "op": "gt",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "점검 필요 거래처"
+    }
+  ]
+}
